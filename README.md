@@ -12,6 +12,8 @@ It gets all 1,000,000 sums from 0 + 0 to 999 + 999 right. It trained on 99,670 o
 - **Look inside.** See where each head looks for each digit, and what the network would answer after each stage.
 - **Round the weights.** At 6 bits the model is still perfect. At 5 bits it fails 296 sums in a million, which a random 1,000 question test misses 74% of the time.
 
+The [details page](https://forward-pass-swart.vercel.app/details) covers the architecture, the backpropagation math, what each head does and how everything is tested.
+
 ## How it is built
 
 | Part | File |

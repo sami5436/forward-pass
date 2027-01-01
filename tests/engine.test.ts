@@ -34,6 +34,7 @@ test.each([null, 0, 1, 2, 3, 4, 5, 6, 7])("fails on the same sums as the error m
 });
 
 test("visible copy has no long dashes", () => {
-  const files = ["app", "components"].flatMap((d) => readdirSync(d).filter((f) => f.endsWith(".tsx")).map((f) => `${d}/${f}`));
+  const files = ["app", "components"].flatMap((d) => readdirSync(d, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx")).map((f) => `${d}/${f}`));
+  expect(files).toContain("app/details/page.tsx");
   for (const f of files) expect(readFileSync(f, "utf8"), f).not.toMatch(/[\u2013\u2014]/);
 });

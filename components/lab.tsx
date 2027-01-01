@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type PointerEvent } from "react";
 import { add, ANSWER, FIRST_OUT, HEADS, parseModel, STAGES, VOCAB, type Model, type Run } from "@/lib/engine";
+import { shade } from "@/lib/shade";
 
 const PLACES = ["Ones", "Tens", "Hundreds", "Thousands"];
 const SIDE = 1000;
@@ -178,11 +179,6 @@ function ErrorMap({ head, sum, correct, onPick }: { head: Head; sum: Sum; correc
     </figure>
   );
 }
-
-const shade = (v: number) => ({
-  background: `color-mix(in srgb, var(--color-blue) ${Math.round(v * 100)}%, var(--color-wash))`,
-  color: v > 0.45 ? "#fff" : "var(--color-ink)",
-});
 
 function Inside({ run, sum, head }: { run: Run; sum: Sum; head: Head }) {
   const [place, setPlace] = useState(0);
