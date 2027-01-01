@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${digits.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${body.variable} ${digits.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

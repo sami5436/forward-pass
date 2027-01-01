@@ -1,12 +1,9 @@
-import { readFileSync } from "node:fs";
+import Link from "next/link";
 import { Lab } from "@/components/lab";
 import { TrainingChart } from "@/components/training-chart";
 import evaluation from "@/data/eval.json";
-import { add, parseModel } from "@/lib/engine";
-
-// Read once at module load. The page ships with its first sum already worked out.
-const file = readFileSync("public/model.bin");
-const model = parseModel(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
+import { add } from "@/lib/engine";
+import { model } from "@/lib/load-model";
 
 const START = { a: 348, b: 277 };
 const START_HEAD = 4;
@@ -43,10 +40,11 @@ export default function Page() {
     <>
       <header className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-6 px-5 py-4">
         <span className="text-lg font-semibold">Forward Pass</span>
-        <nav className="flex gap-x-5 text-[15px]">
+        <nav className="flex flex-wrap gap-x-5 text-[15px]">
           {[["Inside", "#inside"], ["Learning", "#learning"], ["Rounding", "#rounding"], ["Build", "#build"]].map(([name, href]) => (
             <a key={href} href={href} className="py-2.5 underline-offset-4 hover:underline">{name}</a>
           ))}
+          <Link href="/details" className="py-2.5 font-semibold underline-offset-4 hover:underline">Details</Link>
         </nav>
       </header>
       <main>
@@ -103,6 +101,9 @@ export default function Page() {
               </div>
             ))}
           </div>
+          <Link href="/details" className="mt-10 inline-flex min-h-11 items-center bg-ink px-5 font-semibold text-white hover:bg-blue">
+            Read the technical details
+          </Link>
           <h3 className="mt-14 text-lg font-semibold">What to keep in mind</h3>
           <ul className="mt-4 grid gap-x-12 gap-y-4 md:grid-cols-2">
             {LIMITS.map((t) => <li key={t} className="max-w-[62ch] leading-relaxed text-soft">{t}</li>)}
