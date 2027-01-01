@@ -112,7 +112,7 @@ export default function Page() {
       <footer className="bg-red text-white">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-5 py-8">
           <span>Built by Sami Hamdalla</span>
-          <a className="py-2.5 font-semibold underline underline-offset-4" href="https://github.com/sami5436">More work on GitHub</a>
+          <a className="py-2.5 font-semibold underline underline-offset-4" href="https://github.com/sami5436/forward-pass">Source code on GitHub</a>
         </div>
       </footer>
     </>
